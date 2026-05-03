@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>ЛР1. Вариант 14</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 1100px; margin: 30px auto; line-height: 1.45; }
+        .card { border: 1px solid #ddd; border-radius: 12px; padding: 18px; margin-bottom: 20px; }
+        .messages { color: #9a1b1b; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+        img { max-width: 100%; border: 1px solid #ddd; border-radius: 8px; }
+        input, button { padding: 8px; margin-top: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Лабораторная работа №1. Вариант 14</h1>
+    <p>Загрузка изображения, разбиение на четыре части и сдвиг частей по часовой стрелке. Для исходного изображения строится график распределения цветов.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="messages card">
+                {% for message in messages %}<div>{{ message }}</div>{% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <div class="card">
+        <form method="post" enctype="multipart/form-data">
+            <div>
+                <label>Изображение:</label><br>
+                <input type="file" name="image" accept="image/*" required>
+            </div>
+            <div>
+                <label>Капча: {{ captcha_question }} = ?</label><br>
+                <input type="text" name="captcha" required>
+            </div>
+            <button type="submit">Обработать</button>
+        </form>
+    </div>
+
+    {% if source_url and result_url and histogram_url %}
+        <div class="grid">
+            <div class="card">
+                <h2>Исходное изображение</h2>
+                <img src="{{ source_url }}" alt="Исходное изображение">
+            </div>
+            <div class="card">
+                <h2>Новое изображение</h2>
+                <img src="{{ result_url }}" alt="Результат сдвига">
+            </div>
+        </div>
+        <div class="card">
+            <h2>График распределения цветов исходного изображения</h2>
+            <img src="{{ histogram_url }}" alt="RGB histogram">
+        </div>
+    {% endif %}
+</body>
+</html>
